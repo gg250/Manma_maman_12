@@ -11,6 +11,7 @@ from src.algorithms_runner.increasing_array_runner import IncreasingArrayRunner
 from src.algorithms_runner.decreasing_array_runner import DecreasingArrayRunner
 from src.algorithms_runner.equal_elements_array_runner import EqualElementsArrayRunner
 from src.algorithms_runner.partial_sorted_array_runner import PartialSortedArrayRunner
+from src.algorithms_runner.edge_cases.algorithm_B_worst_case import AlgorithmBWorstCase
 from src.analyzer import Analyzer
 
 ARRAY_LENGTHS = [128, 256, 512, 1024, 2048, 4096]
@@ -60,6 +61,12 @@ def partial_sorted_array_benchmark() -> pd.DataFrame:
     results_for_2n = run_benchmark(array_runner, list(np.array(ARRAY_LENGTHS) * 2))
     return analyze_results(results_for_n, results_for_2n)
 
+def algorithm_B_worst_case_benchmark() -> pd.DataFrame:
+    array_runner = AlgorithmBWorstCase()
+    results_for_n = run_benchmark(array_runner, ARRAY_LENGTHS)
+    return results_for_n
+
+
 def run_benchmark(algorithm_runner: AlgorithmsRunner, input_lengths: List[int]) -> pd.DataFrame:
     table_headers = ['Algorithm', 'Input length (n)', 'comparisons', 'writes', 'nanoseconds', 'C(n)']
     table_rows = list()
@@ -84,6 +91,8 @@ def convert_run_result_to_rows(algorithms_result: Dict[str, RunResult], input_le
     
 
 if __name__ == '__main__':
-    write_results_to_excel()
+    # write_results_to_excel()
     # results = increasing_array_benchmark()
     # print(results)
+    results = algorithm_B_worst_case_benchmark()
+    print(results.sort_values(by='Algorithm'))
