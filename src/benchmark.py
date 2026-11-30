@@ -1,4 +1,3 @@
-import tabulate
 import pandas as pd
 import numpy as np
 
@@ -13,7 +12,8 @@ from src.algorithms_runner.equal_elements_array_runner import EqualElementsArray
 from src.algorithms_runner.partial_sorted_array_runner import PartialSortedArrayRunner
 from src.analyzer import Analyzer
 
-ARRAY_LENGTHS = [128, 256, 512, 1024, 2048, 4096]
+# ARRAY_LENGTHS = [128, 256, 512, 1024, 2048, 4096]
+ARRAY_LENGTHS = [130, 250, 530, 1040, 2050, 4090]
 ALGORITHM_TYPES = ['A', 'B', 'C', 'D']
 RANDOM_SEEDS = [1111, 22222, 33333, 44444, 55555]
 
@@ -23,7 +23,7 @@ def write_results_to_excel() -> None:
     decreasing_array_results = decreasing_array_benchmark().sort_values(by=['Algorithm', 'Input length (n)'])
     equal_elements_array_results = equal_elements_array_benchmark().sort_values(by=['Algorithm', 'Input length (n)'])
     partial_sorted_array_results = partial_sorted_array_benchmark().sort_values(by=['Algorithm', 'Input length (n)'])
-    with pd.ExcelWriter('results/results1.xlsx', engine='openpyxl') as writer:
+    with pd.ExcelWriter('results/edge_cases_check.xlsx', engine='openpyxl') as writer:
         random_array_results.to_excel(writer, sheet_name='random_ordered_array', index=False)
         increasing_array_results.to_excel(writer, sheet_name='increasing_array', index=False)
         decreasing_array_results.to_excel(writer, sheet_name='decreasing_array', index=False)
