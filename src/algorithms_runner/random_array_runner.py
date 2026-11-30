@@ -25,8 +25,6 @@ class RandomArrayRunner(AlgorithmsRunner):
             for seed in self._random_seeds:
                 input = self._create_array(input_length, seed)
                 result = run(algorithm_type, input)
-                if algorithm_type == 'C':
-                    print(input_length, result.comparisons, result.writes, result.comparisons + result.writes)
                 run_results.append(result)
             
             return RunResult(
@@ -40,7 +38,6 @@ class RandomArrayRunner(AlgorithmsRunner):
             This function creates a random ordered array by the size of n elemnts.
             """
             random.seed(seed)
-            print(seed)
             numbers_array = list(range(1,n+1))
             random.shuffle(numbers_array)
             return numbers_array
