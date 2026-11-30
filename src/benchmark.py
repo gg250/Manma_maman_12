@@ -95,4 +95,6 @@ if __name__ == '__main__':
     # results = increasing_array_benchmark()
     # print(results)
     results = algorithm_B_worst_case_benchmark()
-    print(results.sort_values(by='Algorithm'))
+    print(results.sort_values(by=['Algorithm', 'Input length (n)']))
+    # run_random_ordered_array_benchmark()
+    # print(run_random_ordered_array_benchmark())
